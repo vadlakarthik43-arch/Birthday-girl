@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Google Fonts for clean typography -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* Modern Reset and Mobile-First Rules */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fedfe1 0%, #ffccd5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #2b2b2b;
+            overflow-x: hidden;
+        }
+
+        /* Responsive Card Layout */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(244, 114, 182, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid #ffffff;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Decorative Elements */
+        .cake-emoji {
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ec4899;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .name {
+            font-size: 2.2rem;
+            color: #db2777;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Mobile-Friendly Button */
+        .btn {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            width: 100%;
+            max-width: 250px;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent; /* Fixes mobile tap flash */
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.4);
+        }
+
+        /* Cake Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Media queries for smaller screen optimizations */
+        @media (max-width: 375px) {
+            .card {
+                padding: 30px 20px;
+            }
+            h1 { font-size: 1.75rem; }
+            .name { font-size: 1.9rem; }
+            p { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="cake-emoji" role="img" aria-label="Birthday Cake">🎂</span>
+        <h1>Happy Birthday!</h1>
+        <div class="name">Alex</div>
+        <p>Wishing you a wonderful day filled with joy, laughter, and lots of cake. May this year ahead bring you endless success and happiness!</p>
+        <button class="btn" onclick="triggerConfetti()">Celebrate Again! 🎉</button>
+    </div>
+
+    <!-- Canvas Confetti Production Library via CDN -->
+    <script src="https://jsdelivr.net"></script>
+    <script>
+        // Function to create a burst of confetti
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // Automatically trigger confetti when the page finishes loading
+        window.addEventListener('DOMContentLoaded', () => {
+            // Slight delay so the user catches the animation right as the card renders
+            setTimeout(triggerConfetti, 400);
+        });
+    </script>
+</body>
+</html>
